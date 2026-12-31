@@ -23,6 +23,7 @@ import { openExternalWebsite } from '@renderer/services/website'
 import { cn } from '@renderer/utils/style'
 
 import { ExtensionsSettingsPopover } from './ExtensionsSettingsPopover'
+import { PluginTopicNavigation } from './plugins/PluginTopicNavigation'
 
 function ExtensionsShell() {
   const { t } = useTranslation()
@@ -36,6 +37,7 @@ function ExtensionsShell() {
   const isPluginsActive = pathname.startsWith('/app/marketplace/plugins')
   const isSkillsActive = pathname.startsWith('/app/marketplace/skills')
   const isMcpActive = pathname.startsWith('/app/marketplace/mcp')
+  const [, topicPluginId, topicId] = /^\/app\/marketplace\/plugins\/([^/]+)\/([^/]+)$/.exec(pathname) ?? []
   const isSourcesActive = pathname.startsWith('/app/marketplace/sources')
   const isScanActive = pathname.startsWith('/app/marketplace/scan')
 
@@ -81,6 +83,80 @@ function ExtensionsShell() {
     </Badge>
   )
 
+  const extensionMenu = (
+    <MenuList className={settingsSubmenuListClassName}>
+      <div className={cn(settingsSubmenuSectionTitleClassName, 'flex items-center justify-between gap-2')}>
+        <span>{t('extensions.get_extensions')}</span>
+        <ExtensionsSettingsPopover />
+      </div>
+      <SettingsSubmenuItem
+        icon={<Compass />}
+        label={t('extensions.nav.discover')}
+        active={isDiscoverActive}
+        onClick={() => void navigate({ to: '/app/marketplace' })}
+      />
+      <SettingsSubmenuItem
+        icon={<Rss />}
+        label={t('extensions.nav.sources')}
+        active={isSourcesActive}
+        onClick={() => void navigate({ to: '/app/marketplace/sources' })}
+      />
+      <SettingsSubmenuItem
+        icon={<ScanSearch />}
+        label={t('extensions.sources.scan_local_button')}
+        active={isScanActive}
+        onClick={() => void navigate({ to: '/app/marketplace/scan' })}
+      />
+
+      <MenuDivider className={settingsSubmenuDividerClassName} />
+      <div className={settingsSubmenuSectionTitleClassName}>{t('extensions.my_extensions')}</div>
+
+      <SettingsSubmenuItem
+        icon={<Bot />}
+        label={t('agent.sidebar_title')}
+        suffix={countBadge(agents.length)}
+        active={pathname.startsWith('/app/marketplace/agents')}
+        onClick={() => void navigate({ to: '/app/marketplace/agents' })}
+      />
+      <SettingsSubmenuItem
+        icon={<ToolCase />}
+        label={t('settings.skills.title')}
+        suffix={countBadge(counts.skills)}
+        active={isSkillsActive}
+        onClick={() => void navigate({ to: '/app/marketplace/skills' })}
+      />
+      <SettingsSubmenuItem
+        icon={<McpLogo width={16} height={16} className="text-muted-foreground" aria-hidden />}
+        label={t('settings.mcp.shortTitle')}
+        suffix={countBadge(counts.mcp)}
+        active={isMcpActive}
+        onClick={() => void navigate({ to: '/app/marketplace/mcp' })}
+      />
+      <SettingsSubmenuItem
+        icon={<Plug />}
+        label={t('settings.plugins.title')}
+        suffix={countBadge(counts.plugins)}
+        active={isPluginsActive}
+        onClick={() => void navigate({ to: '/app/marketplace/plugins' })}
+      />
+
+      {recentInstalls.length > 0 && (
+        <>
+          <MenuDivider className={settingsSubmenuDividerClassName} />
+          <div className={settingsSubmenuSectionTitleClassName}>{t('extensions.recent_installs')}</div>
+          {recentInstalls.map((item) => (
+            <SettingsSubmenuItem
+              key={item.id}
+              label={item.name}
+              active={isRecentActive(item)}
+              onClick={() => openRecent(item)}
+            />
+          ))}
+        </>
+      )}
+    </MenuList>
+  )
+
   return (
     <div
       style={isMacTransparentWindow ? ({ '--settings-group-background': 'transparent' } as CSSProperties) : undefined}
@@ -93,77 +169,16 @@ function ExtensionsShell() {
         aria-label={t('extensions.title')}
         className="flex min-h-0 w-(--settings-width) min-w-(--settings-width) flex-col border-r-[0.5px] border-border">
         <ScrollArea className="min-h-0 flex-1 select-none">
-          <MenuList className={settingsSubmenuListClassName}>
-            <div className={cn(settingsSubmenuSectionTitleClassName, 'flex items-center justify-between gap-2')}>
-              <span>{t('extensions.get_extensions')}</span>
-              <ExtensionsSettingsPopover />
-            </div>
-            <SettingsSubmenuItem
-              icon={<Compass />}
-              label={t('extensions.nav.discover')}
-              active={isDiscoverActive}
-              onClick={() => void navigate({ to: '/app/marketplace' })}
+          {topicPluginId ? (
+            <PluginTopicNavigation
+              key={topicPluginId}
+              pluginId={topicPluginId}
+              topicId={topicId}
+              fallback={extensionMenu}
             />
-            <SettingsSubmenuItem
-              icon={<Rss />}
-              label={t('extensions.nav.sources')}
-              active={isSourcesActive}
-              onClick={() => void navigate({ to: '/app/marketplace/sources' })}
-            />
-            <SettingsSubmenuItem
-              icon={<ScanSearch />}
-              label={t('extensions.sources.scan_local_button')}
-              active={isScanActive}
-              onClick={() => void navigate({ to: '/app/marketplace/scan' })}
-            />
-
-            <MenuDivider className={settingsSubmenuDividerClassName} />
-            <div className={settingsSubmenuSectionTitleClassName}>{t('extensions.my_extensions')}</div>
-
-            <SettingsSubmenuItem
-              icon={<Bot />}
-              label={t('agent.sidebar_title')}
-              suffix={countBadge(agents.length)}
-              active={pathname.startsWith('/app/marketplace/agents')}
-              onClick={() => void navigate({ to: '/app/marketplace/agents' })}
-            />
-            <SettingsSubmenuItem
-              icon={<ToolCase />}
-              label={t('settings.skills.title')}
-              suffix={countBadge(counts.skills)}
-              active={isSkillsActive}
-              onClick={() => void navigate({ to: '/app/marketplace/skills' })}
-            />
-            <SettingsSubmenuItem
-              icon={<McpLogo width={16} height={16} className="text-muted-foreground" aria-hidden />}
-              label={t('settings.mcp.shortTitle')}
-              suffix={countBadge(counts.mcp)}
-              active={isMcpActive}
-              onClick={() => void navigate({ to: '/app/marketplace/mcp' })}
-            />
-            <SettingsSubmenuItem
-              icon={<Plug />}
-              label={t('settings.plugins.title')}
-              suffix={countBadge(counts.plugins)}
-              active={isPluginsActive}
-              onClick={() => void navigate({ to: '/app/marketplace/plugins' })}
-            />
-
-            {recentInstalls.length > 0 && (
-              <>
-                <MenuDivider className={settingsSubmenuDividerClassName} />
-                <div className={settingsSubmenuSectionTitleClassName}>{t('extensions.recent_installs')}</div>
-                {recentInstalls.map((item) => (
-                  <SettingsSubmenuItem
-                    key={item.id}
-                    label={item.name}
-                    active={isRecentActive(item)}
-                    onClick={() => openRecent(item)}
-                  />
-                ))}
-              </>
-            )}
-          </MenuList>
+          ) : (
+            extensionMenu
+          )}
         </ScrollArea>
       </aside>
 

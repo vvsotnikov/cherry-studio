@@ -100,7 +100,7 @@ bash scripts/official-plugins/trial.sh --verify
 
 ## 发布顺序
 
-发布移除内置 Git 的桌面版之前，请验证搭载宿主 SDK `1.0.0` 的候选桌面版本能从公开目录单独安装两个已评审的版本。
+发布移除内置 Git 的桌面版之前，请验证搭载宿主 SDK `1.1.0` 的候选桌面版本能从公开目录单独安装两个已评审的版本。
 
 1. 运行 [Official plugin schemas](../../../../.github/workflows/plugin-schemas.yml)，选择 `verify` 可在运行器上执行本地检查。已有 `main` 和 `catalog` 分支时，选择 `publish` 添加不可变标签。只有空仓库才需要用 `bootstrap` 一次性创建两个分支和标签。检查三个 Schema 和两个示例的匿名回读结果。用 `schema-v1.2.0` 发布扩展后的宿主访问契约。保留已发布的标签及引用它们的清单。
 2. 修改插件运行代码或构建入口时，在源码 PR 中附上[中英文插件变更说明](../../../../.changeset/README.md#official-plugins)。合并后，[Release Packages](../../../../.github/workflows/release-packages.yml) 会更新 `changeset-release/main` 版本 PR。检查每个升版插件的工作区版本、`plugin.json` 和两份版本历史。如果后续推送导致任务跳过发布，请在最新的 `main` 上启动 Release Packages。

@@ -8,7 +8,7 @@ import type {
   WorkspaceSourceSlot
 } from '@cherrystudio/protocol/domain/plugin-slots'
 
-import type { PluginEventToken, SettingsFieldSchema } from '../shared'
+import type { PluginEventToken, SettingsFieldSchema, SettingsTopic, SettingsTopicValue } from '../shared'
 
 export interface SurfaceScope {
   readonly sessionId: string
@@ -52,7 +52,11 @@ export interface SurfaceDeclaration {
   readonly i18n?: Readonly<Record<string, Readonly<Record<string, string>>>>
   /** Account-level guidance shared by settings and workspace creation. */
   readonly setup?: { readonly titleKey: string; readonly recheckKey: string }
-  readonly settings?: SettingsLabels & { readonly schema: readonly SettingsFieldSchema[] }
+  readonly settings?: SettingsLabels & {
+    /** Each topic gets its own page. The plugin's page then lists them and moves permissions to a page of their own. */
+    readonly topics?: readonly SettingsTopic[]
+    readonly schema: readonly SettingsFieldSchema[]
+  }
   readonly badge?: Contribution
   readonly summary?: Contribution
   readonly workspace?: WorkspaceSourceSlot &
@@ -162,6 +166,8 @@ export interface SurfaceProvider<PageModel = unknown> {
   ): boolean
   /** Read-only status. The host owns rechecking and never dispatches actions from content. */
   readStatus?(locale: string, signal: AbortSignal): Promise<{ ready: boolean; label: string; content?: GenUiInput }>
+  /** Current values by topic ID. The host reads them again after a saved setting or an event from this plugin. */
+  readTopics?(locale: string, signal: AbortSignal): Promise<Readonly<Record<string, SettingsTopicValue>>>
   /** Only verified selections may update history. Persist a stable account key separately from the live identity. */
   rememberSelection?(sessionId: string, action: SurfaceAction, signal: AbortSignal): Promise<void>
   /** Validate untrusted intent against the issued model without performing the write. */

@@ -44,6 +44,24 @@ export interface SettingsFieldSchema {
   readonly inputKind?: 'text' | 'code' | 'path' | 'directory'
   readonly defaultValue: unknown
   readonly options?: readonly { readonly value: string; readonly labelKey: string }[]
+  /** The settings topic of an official plugin that shows this field. Omit it for the plugin's first page. */
+  readonly topic?: string
+}
+
+/** A settings page of an official plugin. The host reserves the ID `permissions`. */
+export interface SettingsTopic {
+  readonly id: string
+  readonly titleKey: string
+  /** A semantic icon name. The host draws a neutral icon for a name it does not know. */
+  readonly icon: string
+}
+
+/** Localized text beside a topic's name. */
+export interface SettingsTopicValue {
+  /** What the topic is currently set to, on one line. */
+  readonly label?: string
+  /** Why the topic needs attention. The host shows a warning icon with this reason. */
+  readonly attention?: string
 }
 
 export const PLUGIN_ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,127}$/

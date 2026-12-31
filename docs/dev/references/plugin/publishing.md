@@ -100,7 +100,7 @@ The replay covers long Git diagnostics, concurrent cancellation, login changes, 
 
 ## Release order
 
-Before shipping the desktop without built-in Git, verify that the desktop release candidate with host SDK `1.0.0` can install both reviewed versions independently from the public catalog.
+Before shipping the desktop without built-in Git, verify that the desktop release candidate with host SDK `1.1.0` can install both reviewed versions independently from the public catalog.
 
 1. Run [Official plugin schemas](../../../../.github/workflows/plugin-schemas.yml) with `verify` for a local check on the runner. When `main` and `catalog` already exist, use `publish` to add the immutable tag. Only an empty repository needs `bootstrap` to create both branches and the tag together. Check the anonymous readback of all three schemas and both examples. Publish the expanded host access contract at `schema-v1.2.0`. Keep previously published tags and the manifests that reference them intact.
 2. For a plugin runtime or build entry change, include a [bilingual plugin changeset](../../../../.changeset/README.md#official-plugins) in the source PR. After merge, [Release Packages](../../../../.github/workflows/release-packages.yml) updates the `changeset-release/main` PR. Check the workspace version, `plugin.json` and both histories for each selected plugin. If a newer push made the run obsolete, start Release Packages on the latest `main`.
