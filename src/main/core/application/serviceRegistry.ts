@@ -23,6 +23,7 @@ import { LlmInferenceService } from '@main/ai/localModel'
 import { LocalModelService } from '@main/ai/localModel'
 import { OcrInferenceService } from '@main/ai/localModel'
 import { RedactionInferenceService } from '@main/ai/localModel'
+import { TranslationInferenceService } from '@main/ai/localModel'
 import { McpEventSubscriptionService } from '@main/ai/mcp/events/McpEventSubscriptionService'
 import { LocalAgentMcpBridgeService } from '@main/ai/mcp/LocalAgentMcpBridgeService'
 import { McpAppViewService } from '@main/ai/mcp/McpAppViewService'
@@ -260,6 +261,7 @@ export const services = {
   OcrInferenceService,
   RedactionInferenceService,
   LlmInferenceService,
+  TranslationInferenceService,
   LocalModelService,
   KnowledgeService,
   KnowledgeVectorStoreService,
