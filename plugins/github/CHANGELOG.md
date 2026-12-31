@@ -2,6 +2,10 @@
 
 English | [中文](CHANGELOG.zh.md)
 
+## 1.1.2
+
+- Show GitHub avatars in pull requests and issues. When an image is unavailable, the user's initial stays visible.
+
 ## 1.1.1
 
 - Open a pull request from its entire overview row. Long titles wrap above the PR number and check status. Filtering appears when there are multiple reviews.
