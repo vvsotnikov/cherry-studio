@@ -8,7 +8,13 @@ import type {
   WorkspaceSourceSlot
 } from '@cherrystudio/protocol/domain/plugin-slots'
 
-import type { PluginEventToken, SettingsFieldSchema, SettingsTopic, SettingsTopicValue } from '../shared'
+import type {
+  PluginEventToken,
+  SettingsFieldSchema,
+  SettingsHostEntry,
+  SettingsTopic,
+  SettingsTopicValue
+} from '../shared'
 
 export interface SurfaceScope {
   readonly sessionId: string
@@ -55,7 +61,7 @@ export interface SurfaceDeclaration {
   readonly settings?: SettingsLabels & {
     /** Each topic gets its own page. The plugin's page then lists them and moves permissions to a page of their own. */
     readonly topics?: readonly SettingsTopic[]
-    readonly schema: readonly SettingsFieldSchema[]
+    readonly schema: readonly (SettingsFieldSchema | SettingsHostEntry)[]
   }
   readonly badge?: Contribution
   readonly summary?: Contribution
